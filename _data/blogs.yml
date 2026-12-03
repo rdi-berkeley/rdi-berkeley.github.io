@@ -1,3 +1,10 @@
+- link: /blog/fantasticml
+  img: /blog/fantasticml/images/fig-01-overview.png
+  title: "FantasticML: Trustworthy Verification for AI-Driven Machine Learning Research"
+  date: "2026-12-03"
+  description: "48 expert-verified tasks at the active frontier of ML research, each reproducing the competing methods up to the state of the art. Under this verification, frontier agents surpass the best published methods on nearly every task, yet mostly show breadth more than depth."
+  category: "main"
+
 - link: /blog/cyberarena
   img: /blog/cyberarena/images/main.png
   title: "CyberArena: Benchmarking AI Agents in Live Symmetric Attack-and-Defense Combat"
