@@ -105,6 +105,13 @@ layout: null
 
     #past-sponsors { margin-top: 48px; }
     #past-sponsors h2 { color: #CB9445; font-weight: 500; font-size: 40px; text-align: center; margin: 0 0 28px; }
+    #community-partners { margin-top: 48px; }
+    #community-partners h2 { color: #CB9445; font-weight: 500; font-size: 40px; text-align: center; margin: 0 0 28px; }
+    #community-partners .sponsors-logos { gap: 16px; }
+    #community-partners .sponsors-logos a { width: 300px; height: 120px; padding: 6px; }
+    #community-partners .sponsors-logos a img { max-width: 98%; max-height: 85%; }
+    @media (max-width: 640px) { #community-partners .sponsors-logos a { width: 100%; height: 90px; } }
+    #community-partners .partners-note { text-align: center; color: #999; font-size: 14px; font-style: italic; margin-top: 28px; }
     .sponsors-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; align-items: center; }
     .sponsors-logos a { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 190px; height: 74px; padding: 6px; background: #fff; border: 1px solid #e8eaed; border-radius: 10px; text-decoration: none; color: #333; transition: box-shadow 0.25s, transform 0.2s, border-color 0.25s; }
     .sponsors-logos a:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); transform: translateY(-2px); border-color: #CB9445; }
@@ -614,6 +621,18 @@ layout: null
             </ol>
           </div>
         </details>
+      </section>
+
+      <!-- Community Partners -->
+      <section id="community-partners">
+        <h2>Community Partners</h2>
+        <div class="sponsors-logos">
+          <a href="https://skydeck.berkeley.edu/" target="_blank"><img src="/assets/images/partners/2027/skydeck.png" alt="Berkeley SkyDeck"></a>
+          <a href="https://scet.berkeley.edu/" target="_blank"><img src="/assets/images/partners/2027/scet.png" alt="Sutardja Center for Entrepreneurship &amp; Technology"></a>
+          <a href="https://haas.berkeley.edu/" target="_blank"><img src="/assets/images/partners/2027/haas.png" alt="UC Berkeley Haas"></a>
+          <a href="https://cdss.berkeley.edu/" target="_blank"><img src="/assets/images/partners/2027/cdss.png" alt="UC Berkeley CDSS"></a>
+        </div>
+        <p class="partners-note">More partners to be announced soon.</p>
       </section>
 
     </div>
