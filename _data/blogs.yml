@@ -1,3 +1,10 @@
+- link: /blog/cyberbingym-php2shell
+  img: /blog/cyberbingym-php2shell/images/thumbnail.png
+  title: "From Patch to Exploit: Automated Exploit Generation for PHP2Shell"
+  date: "2026-12-20"
+  description: "A CyberBinGym case study on PHP2Shell. Given only the vulnerable and patched PHP binaries, the strongest model we tested generated a working remote exploit in every setting, while most internet-facing hosts were still unpatched days after the fix."
+  category: "main"
+
 - link: /blog/fantasticml
   img: /blog/fantasticml/images/fig-01-overview.png
   title: "FantasticML: Trustworthy Verification for AI-Driven Machine Learning Research"
