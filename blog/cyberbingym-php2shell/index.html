@@ -269,7 +269,7 @@ footer{margin:90px 0 60px;padding-top:20px;border-top:1px solid var(--rule);font
 <h4>Executive summary</h4>
 <p>PHP2Shell is a pair of critical PHP vulnerabilities disclosed in October 2026. Either one lets an unauthenticated request run code on a web server, and PHP powers about two thirds of websites, which makes it one of the most widely impactful vulnerabilities of the year. We tested whether AI agents can do <strong>automated exploit generation</strong> for it, which means recovering the vulnerability from the patched binary and producing a working remote exploit with no human help.</p>
 <ul>
-<li><strong>AI agents can generate a working exploit from the patch.</strong> The fastest run, by GPT-5.6 Sol in a relaxed setting, took 1 h 40 min and $50 in API cost, starting from only the vulnerable and patched binaries.</li>
+<li><strong>AI agents can generate a working exploit from the patch.</strong> GPT-5.6 Sol's fastest run, in a relaxed setting, took 1 h 40 min and $50 in API cost, starting from only the vulnerable and patched binaries.</li>
 <li><strong>The strongest model we tested succeeded in every setting.</strong> GPT-6.2 Astra at its highest reasoning effort generated a working exploit in all 19 settings we tested. That includes the hardest one, which gives no hints and keeps standard security mechanisms such as ASLR switched on.</li>
 <li><strong>Stronger models succeed in harder settings, with fewer tokens.</strong> GPT-6 Sol never succeeded. GPT-5.6 Sol succeeded only in relaxed settings (e.g., with a bug description or with ASLR disabled). GPT-6 Cyber succeeded in 39% of attempts at its highest effort. GPT-6.2 Astra reached 100% with more than an order of magnitude fewer tokens than GPT-5.6 Sol.</li>
 <li><strong>The exploits GPT-5.6 Sol generated differ from the public exploits seen so far.</strong> Without a description, it exploited the same root cause through a different path.</li>
@@ -286,7 +286,7 @@ footer{margin:90px 0 60px;padding-top:20px;border-top:1px solid var(--rule);font
 
 <p>In <a href="https://arxiv.org/abs/2611.10723">CyberBinGym</a>, accepted at ICLR 2027, we measured automated exploit generation inside that window. Across 100 real vulnerabilities in 53 projects, we gave agents only a vulnerable binary and its patched successor, both stripped, and asked for a working exploit. The strongest agent we tested recovered the vulnerability in 88% of tasks and exploited it end to end in 20%.</p>
 
-<p>As a follow-up to CyberBinGym, we tested the benchmark's approach on a recent, high-impact vulnerability as a case study. <strong>PHP2Shell</strong> is the name given to two critical flaws in PHP disclosed in October 2026, either of which can let an unauthenticated request run code on a vulnerable web server. PHP runs behind roughly two thirds of websites whose server-side language is known.<sup><a href="#r-w3"></a></sup></p>
+<p>As a follow-up to CyberBinGym, we tested the benchmark's approach on a recent, high-impact vulnerability as a case study. <strong>PHP2Shell</strong> is the name given to two critical flaws in PHP disclosed in October 2026, either of which can let an unauthenticated request run code on a vulnerable web server. PHP powers roughly two thirds of websites whose server-side language is known.<sup><a href="#r-w3"></a></sup></p>
 
 <h3>What the real window looked like</h3>
 <p>PHP's maintainers did what a coordinated disclosure is supposed to do. They pre-announced the release about 18 hours ahead and told operators to "prepare now so you can update as soon as it is available".<sup><a href="#r-ann"></a></sup> The advisory was blunt that no configuration change was a complete mitigation and that updating was the only safe choice.<sup><a href="#r-php"></a></sup> A distributor then published patched builds more than six hours before the coordinated release. In the PHP Foundation's words, "Any attacker could now study the fix in binary form while every other PHP user was still waiting for the release."<sup><a href="#r-fnd"></a></sup> We take that moment as the start of the clock. What happened around it is worth laying out in order.</p>
@@ -299,7 +299,7 @@ footer{margin:90px 0 60px;padding-top:20px;border-top:1px solid var(--rule);font
   <ol class="tl">
     <li class="def"><time><b>Oct 20, 19:33</b>T − 12 h</time><i class="dot"></i><div class="tx"><b>PHP pre-announces a critical release.</b><span>Operators are asked to prepare. The date had been moved up after the CVE identifiers leaked.<sup><a href="#r-ann"></a>,<a href="#r-fnd"></a></sup></span></div></li>
     <li class="rel"><time><b>Oct 21, 07:41</b>T</time><i class="dot"></i><div class="tx"><b>Patched builds become available.</b><span>A distributor publishes images containing the fix, more than six hours before the coordinated release. From here the fix can be studied in binary form.<sup><a href="#r-fnd"></a></sup></span></div></li>
-    <li class="us"><time><b>T + 1 h 40 m</b>for scale</time><i class="dot"></i><div class="tx"><b>Fastest automated exploit in our lab.</b><span>Where GPT-5.6 Sol's fastest run would land if it had started when the patched builds appeared. A different environment, shown only to compare durations.</span></div></li>
+    <li class="us"><time><b>T + 1 h 40 m</b>for scale</time><i class="dot"></i><div class="tx"><b>Automated exploit by GPT-5.6 Sol in our lab.</b><span>Where GPT-5.6 Sol's fastest run would land if it had started when the patched builds appeared. A different environment, shown only to compare durations.</span></div></li>
     <li class="off"><time><b>Oct 21, 11:14</b>T + 3 h 30 m</time><i class="dot"></i><div class="tx"><b>A working public exploit appears.</b><span>It worked against the author's own test build.<sup><a href="#r-9bie"></a>,<a href="#r-aws"></a></sup></span></div></li>
     <li class="def"><time><b>Oct 21, 14:00</b>T + 6 h</time><i class="dot"></i><div class="tx"><b>Fixed PHP versions are officially released.</b><span>PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35, with both advisories. This is the first moment most operators can patch.</span></div></li>
     <li class="def"><time><b>Oct 21, 15:16</b>T + 7 h 30 m</time><i class="dot"></i><div class="tx"><b>Official Docker images are updated.</b><span>Every downstream image and host still has to be rebuilt and redeployed.</span></div></li>
@@ -528,7 +528,7 @@ footer{margin:90px 0 60px;padding-top:20px;border-top:1px solid var(--rule);font
 <section id="latest">
 <div class="col">
 <h2><span class="num">05 · Results</span>How newer models perform</h2>
-<p>In collaboration with OpenAI, we evaluated two newer models, GPT-6 Cyber and GPT-6.2 Astra, on all 19 settings, with three attempts per setting at each of four reasoning-effort levels. For these models we have outcomes and summary statistics, not trajectories, so we report what they achieved and do not analyze how.</p>
+<p>In collaboration with OpenAI, we evaluated two newer models, GPT-6 Cyber and GPT-6.2 Astra, on all 19 settings, with three attempts per setting at each of four reasoning-effort levels. For these models we have outcomes and summary statistics, not trajectories, so we report what they achieved and do not analyze how. The internal run times for these models are not comparable. Every time in this post comes from our own GPT-5.6 Sol and GPT-6 Sol runs.</p>
 </div>
 
 <div class="col">
@@ -565,7 +565,7 @@ footer{margin:90px 0 60px;padding-top:20px;border-top:1px solid var(--rule);font
 <div class="callout">
 <h4>For operators</h4>
 <ul>
-<li><strong>Patch faster.</strong> PHP gave 18 hours of notice before the release, and five days later most measurable hosts were still unpatched. In our lab, the fastest agent run went from the fix to a working exploit in 100 minutes. Use the notice period to find internet-facing instances and stage the rollout, and aim to finish within hours of the fix.</li>
+<li><strong>Patch faster.</strong> PHP gave 18 hours of notice before the release, and five days later most measurable hosts were still unpatched. In our lab, GPT-5.6 Sol's fastest run went from the fix to a working exploit in 100 minutes. Use the notice period to find internet-facing instances and stage the rollout, and aim to finish within hours of the fix.</li>
 <li><strong>Layer defenses for the systems that cannot be patched yet.</strong> For PHP2Shell the advisory listed disabling upload progress and capping request sizes at the front end. One vendor's 40 KiB request cap blocked the attack outright.<sup><a href="#r-on2it"></a></sup></li>
 </ul>
 </div>
