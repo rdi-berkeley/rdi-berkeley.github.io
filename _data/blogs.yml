@@ -1,3 +1,10 @@
+- link: /blog/wirebench
+  img: /blog/wirebench/images/overview.png
+  title: "WiREBench: Evaluating AI Agents' Capabilities in Reverse-Engineering Black-Box Applications in the Real World"
+  date: "2026-12-22"
+  description: "A realistic live benchmark that evaluates AI agents' ability to reverse-engineer Android apps and identify vulnerabilities in the proprietary secure communication protocols these apps use. The top systems fully solve about half the tasks, and the same pipeline found 63 expert-confirmed vulnerabilities across 56 Android apps."
+  category: "main"
+
 - link: /blog/cyberbingym-php2shell
   img: /blog/cyberbingym-php2shell/images/thumbnail.png
   title: "From Patch to Exploit: Automated Exploit Generation for PHP2Shell"
